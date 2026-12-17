@@ -36,3 +36,12 @@
 
 ### 仓库打包
 - 本仓库建立：工作台规格、流程、变更日志与示例结构打包公开，后续每次改动同步更新（见 SYNC.md）。
+
+### AI 模型手动切换
+- 规则变更：推翻此前「API/联网只用 Muse 方式、不另备密钥」约束，改为可手动切换外部 API 模型，默认 Muse 内置，选定模型贯穿全部 AI 环节，失效逐次自动回退 Muse 并标注实际使用模型与回退原因。
+- 模型设置页与顶栏模型指示上线；密钥由用户本人在设置页填写、只显示掩码。
+
+### Responses 协议适配与 JarvisAI 预设
+- 新增 Responses 协议适配（流式拼装、浏览器 User-Agent、推理强度可调），与原有 Chat Completions 并存，协议可选自动 / Chat Completions / Responses。
+- 新增 JarvisAI 预设：`https://jarvisai.to/v1`、Responses、默认 `gpt-6.1-sol`（另含 `gpt-6-astra`、`gpt-6.3-astra`，可手动改名）、默认推理强度 `xhigh`。
+- 验证：构建与审计通过；探针实测预设字段、协议切换、模型下拉与手动改名、无密钥测试如实报错；模拟请求验证 Responses URL、流式参数、推理强度、User-Agent、流式拼装与额度错误文案。未使用任何真实密钥，真实第三方调用待用户填密钥后测试连接确认。
